@@ -1,0 +1,224 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap");
+
+:root {
+  --red: #d01c28;
+  --gray: #2e2e2e;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+}
+
+/* ----------------------------- */
+/* GLOBAL BUTTON ANIMATION       */
+/* ----------------------------- */
+button {
+  all: unset;
+  padding: 8px 18px;
+  background: var(--red);
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+button:hover {
+  transform: scale(1.07);
+  background: #a81420;
+}
+
+.secondary-btn {
+  background: transparent;
+  color: var(--gray);
+  border: 1px solid gray;
+}
+
+.secondary-btn:hover {
+  background: var(--gray);
+  color: white;
+}
+
+/* ----------------------------- */
+/* CONTAINER                     */
+/* ----------------------------- */
+.container {
+  max-width: 1480px;
+  margin: auto;
+  padding: 0 20px;
+}
+
+/* ---------- Navbar Animation ---------- */
+@keyframes navFade {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Navbar Container ---------- */
+nav {
+  display: flex;
+  justify-content: space-between;
+  height: 72px;
+  align-items: center;
+  animation: navFade 0.7s ease forwards;
+  position: sticky;
+  top: 0;
+  background: rgb(231, 184, 184);
+  z-index: 100;
+  box-shadow: 0px 2px 10px rgba(0,0,0,0.08);
+ max-width: 100px;
+}
+
+/* ---------- Nav Items Style ---------- */
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 26px;
+  font-weight: 700; /* bold */
+}
+
+/* ---------- Hover Underline Animation ---------- */
+nav ul li {
+  position: relative;
+  cursor: pointer;
+}
+
+nav ul li::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0%;
+  height: 3px;
+  background: var(--red);
+  transition: width 0.3s ease;
+}
+
+nav ul li:hover::after {
+  width: 100%;
+}
+
+/* ---------- Login Button ---------- */
+nav button {
+  all: unset;
+  padding: 6px 18px;
+  background: var(--red);
+  color: white;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.4s ease;
+}
+
+nav button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 12px rgba(208, 28, 40, 0.4);
+}
+
+/* ----------------------------- */
+/* HERO SECTION                  */
+/* ----------------------------- */
+.hero {
+  display: flex;
+  align-items: center;
+  height: calc(100vh - 72px);
+  gap: 40px;
+  padding-top: 72px;
+}
+
+/* Fade-up animation for heading, paragraph & buttons */
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+
+  opacity: 0;
+  animation: fadeUp 1s forwards;
+  animation-delay: 0.4s;
+}
+
+.hero h1 {
+  font-size: 108px;
+  font-weight: 800;
+  line-height: 102px;
+
+  opacity: 0;
+  animation: fadeUp 1s forwards;
+  animation-delay: 0.4s;
+}
+
+.hero p {
+  max-width: 400px;
+  font-weight: 600;
+  color: var(--gray);
+
+  opacity: 0;
+  animation-delay: 0.6s;
+  animation: fadeUp 1s forwards;
+}
+
+/* Buttons animation */
+.hero-btn {
+  display: flex;
+  gap: 40px;
+
+  opacity: 0;
+  animation: fadeUp 1s forwards;
+  animation-delay: 0.8s;
+}
+
+/* Shopping Icons Animation */
+.brand-icons {
+  display: flex;
+  gap: 16px;
+
+  opacity: 0;
+  animation: fadeUp 1s forwards;
+  animation-delay: 1s;
+}
+
+.brand-icons img {
+  width: 50px;
+  transition: transform 0.3s ease;
+}
+
+.brand-icons img:hover {
+  transform: scale(1.2);
+}
+
+/* ----------------------------- */
+/* KEYFRAMES (Animations)       */
+/* ----------------------------- */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInMenu {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
